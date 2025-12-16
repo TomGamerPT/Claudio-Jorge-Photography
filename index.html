@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<title>Fotógrafo de Concertos</title>
+<style>
+body { margin: 0; 
+    font-family: Arial, sans-serif; 
+    background: #111; color: #fff;
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #fff;
+    color: #000;
+    transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover, .btn:hover {
+    transform: scale(1.05);
+    background: #ff3b3b;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+
+button:active, .btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+header { 
+    display: flex; 
+    justify-content: flex-end; 
+    padding: 20px; 
+    background: #000; 
+    position: sticky; 
+    top: 0; 
+}
+
+nav a {
+    position: relative;
+    margin-left: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #ff3b3b;
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #ff3b3b;
+    transform: scale(1.07);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero { 
+    height: 90vh; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-image: url("imagem Hero.jpg");
+    background-size: cover;
+    background-position: center;
+
+}
+
+nav a:active {
+    transform: scale(0.95);
+}
+
+.hero button { 
+    padding: 15px 30px; 
+    font-size: 18px; 
+    cursor: pointer; 
+}
+
+.carrossel { 
+    margin: 50px auto; 
+    width: 25%; 
+    overflow: hidden; 
+}
+
+.carrossel img { 
+    width: 100%; 
+    display: block;
+    object-fit: cover; 
+}
+
+footer { 
+    text-align: center; 
+    padding: 20px; 
+    background: #000; 
+    margin-top: 40px; 
+    }
+
+</style>
+</head>
+<body>
+    <header>
+<nav>
+<a href="index.html">Home</a>
+<a href="portfolio.html">Portfólio</a>
+<a href="loja.html">Loja</a>
+<a href="about.html">About Me</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+<section class="hero">
+<h1>Cláudio Jorge Photography</h1>
+<button onclick="location.href='#loja'">Ir para a Loja</button>
+</section>
+<section class="carrossel">
+    <img class="slide" src="Chester Bennington.jpg">
+    <img class="slide" src="Ashton.jpg">
+    <img class="slide" src="BILLIE EILISH.jpg">
+</section>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+function mostrarSlides() {
+    // Esconde todas
+    slides.forEach(slide => slide.style.display = "none");
+
+    // Próxima
+    slideIndex++;
+
+    if (slideIndex > slides.length) {
+        slideIndex = 1;
+    }
+
+    slides[slideIndex - 1].style.display = "block";
+}
+
+// Troca a cada 3 segundos
+setInterval(mostrarSlides, 3000);
+
+// Mostra a primeira
+mostrarSlides();
+</script>
+<footer>
+<p>© 2025 Cláudio Jorge Photography</p>
+</footer>    
+</body>
+</html>

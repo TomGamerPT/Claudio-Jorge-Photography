@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio</title>
+<style>
+body { background: #111; color: #fff; font-family: Arial; margin: 0; }
+header { display: flex; justify-content: flex-end; padding: 20px; background: #000; }
+nav a {
+    position: relative;
+    margin-left: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #ff3b3b;
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #ff3b3b;
+    transform: scale(1.07);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.grid { display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px; 
+    padding: 40px; 
+}
+
+.grid img { 
+    width: 100%;
+    cursor: pointer; 
+    border-radius: 6px; 
+}
+
+.popup {
+    display: none; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.9); 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.popup img { 
+    width: 60%; 
+}
+
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="portfolio.html">Portfólio</a>
+<a href="loja.html">Loja</a>
+<a href="about.html">About Me</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+<div class="grid">
+<img src="Chester Bennington.jpg" onclick="abrirPopup(this.src)">
+<img src="Ashton.jpg" onclick="abrirPopup(this.src)">
+<img src="BILLIE EILISH.jpg" onclick="abrirPopup(this.src)">
+</div>
+<div class="popup" id="popup" onclick="fecharPopup()">
+<img id="popupImg">
+</div>
+<script>
+function abrirPopup(src){ document.getElementById('popupImg').src = src; document.getElementById('popup').style.display = 'flex'; }
+function fecharPopup(){ document.getElementById('popup').style.display = 'none'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre Mim</title>
+<style>
+body { background:#111; color:#fff; font-family:Arial; margin:0; }
+header { display:flex; justify-content:flex-end; padding:20px; background:#000; }
+nav a {
+    position: relative;
+    margin-left: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: #ff3b3b;
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #ff3b3b;
+    transform: scale(1.07);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.sobre { display:flex; padding:40px; align-items:center; }
+.sobre img { width:300px; border-radius:10px; margin-right:40px; }
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="portfolio.html">Portfólio</a>
+<a href="loja.html">Loja</a>
+<a href="about.html">About Me</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</header>
+<section class="sobre">
+<img src="fotografo.jpg">
+<p>Sou um fotógrafo especializado em concertos, capturando a energia, emoção e intensidade dos artistas em palco.</p>
+</section>
+</body>
+</html>
