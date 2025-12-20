@@ -5,8 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sobre Mim</title>
 <style>
-body { background:#111; color:#fff; font-family:Arial; margin:0; }
-header { display:flex; justify-content:flex-end; padding:20px; background:#000; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #000;
+}
+
+body { margin: 0; 
+    font-family: Arial, sans-serif; 
+    background: #111; color: #fff;
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #fff;
+    color: #000;
+    transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover, .btn:hover {
+    transform: scale(1.05);
+    background: #ff3b3b;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+
+button:active, .btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #000;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: #ff3b3b;
+}
+
 nav a {
     position: relative;
     margin-left: 25px;
@@ -36,13 +108,219 @@ nav a:hover {
 nav a:hover::after {
     width: 100%;
 }
+nav a:active {
+    transform: scale(0.95);
+}
 
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    width: 15px;
+    z-index: 1001;
+    height: 24px;
+    position: relative;
+}
+
+.hamburger span {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: all 0.4s ease;
+}
+
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 8px; }
+.hamburger span:nth-child(3) { top: 16px; }
+
+@media (max-width: 768px) 
+{
+
+    .hamburger {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 40px;
+        transform: translateY(-50%);
+    }
+
+    #menu-toggle:checked + .hamburger span:nth-child(1) {
+        transform: rotate(45deg);
+        top: 10px;
+    }
+
+    #menu-toggle:checked + .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    #menu-toggle:checked + .hamburger span:nth-child(3) {
+        transform: rotate(-45deg);
+        top: 10px;
+    }
+
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        background: rgba(0,0,0,0.95);
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        z-index: 1000;
+    }
+
+   
+    #menu-toggle:checked ~ nav {
+        display: flex;
+    }
+
+    nav a {
+        margin: 15px 0;
+        font-size: 18px;
+    }
+}
+
+.sobre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    gap: 40px;
+}
+
+.sobre-img img {
+    width: 300px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.sobre-texto {
+    max-width: 600px;
+}
+
+.sobre-texto h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.sobre-texto p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: #ddd;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .sobre {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+    .sobre-img img {
+        width: 80%;
+        max-width: 300px;
+        margin-bottom: 20px;
+    }
+
+    .sobre-texto {
+        text-align: center;
+    }
+}
+
+footer { 
+    text-align: center; 
+    padding: 20px; 
+    background: #000; 
+    margin-top: 40px; 
+    }
+
+.social-icons {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icons a svg {
+    width: 28px;
+    height: 28px;
+    fill: #fff;
+    transition: transform 0.2s, fill 0.2s;
+}
+
+.social-icons a:hover svg {
+    transform: scale(1.2);
+    fill: #ff3b3b;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+}
+
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: white;
+  margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 0;
+
+    display: none;
+  }
+
+  #menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+}
 .sobre { display:flex; padding:40px; align-items:center; }
 .sobre img { width:300px; border-radius:10px; margin-right:40px; }
+
 </style>
 </head>
 <body>
 <header>
+
+<a href="index.html" class="logo">Cláudio Jorge</a>
+
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
 <nav>
 <a href="index.html">Home</a>
 <a href="portfolio.html">Portfólio</a>
@@ -51,12 +329,41 @@ nav a:hover::after {
 <a href="contacto.html">Contacto</a>
 </nav>
 </header>
+
+<main>
 <section class="sobre">
-<img src="claudio.png">
-<p>Sou o Cláudio Jorge, fotógrafo especializado em concertos, festivais e eventos musicais. A minha paixão pela fotografia nasceu da mesma energia que encontro nos palcos — a emoção, a luz, e o instante certo que transforma um som em imagem.
-Ao longo dos últimos anos, tenho captado a intensidade e autenticidade de artistas e públicos em diferentes eventos, procurando sempre transmitir não apenas o que se vê, mas o que se sente.
-Trabalho com organizações de eventos, bandas e agências, oferecendo imagens que contam histórias, fortalecem marcas e eternizam momentos únicos.
-Para mim, cada espetáculo é um novo desafio: captar a alma da música através da lente.</p>
+  <div class="sobre-img">
+    <img src="claudio.png" alt="Cláudio Jorge">
+  </div>
+  <div class="sobre-texto">
+    <h1>Cláudio Jorge</h1>
+    <p>Sou o Cláudio Jorge, fotógrafo especializado em concertos, festivais e eventos musicais. A minha paixão pela fotografia nasceu da mesma energia que encontro nos palcos — a emoção, a luz, e o instante certo que transforma um som em imagem.</p>
+    <p>Ao longo dos últimos anos, tenho captado a intensidade e autenticidade de artistas e públicos em diferentes eventos, procurando sempre transmitir não apenas o que se vê, mas o que se sente.</p>
+    <p>Trabalho com organizações de eventos, bandas e agências, oferecendo imagens que contam histórias, fortalecem marcas e eternizam momentos únicos.</p>
+    <p>Para mim, cada espetáculo é um novo desafio: captar a alma da música através da lente.</p>
+  </div>
+
+  <button class="btn" onclick="location.href='portfolio.html'">Ver Portfólio</button>
+
 </section>
+</main>
 </body>
+<footer>
+  <p>© 2025 Cláudio Jorge Photography</p>
+  <div class="social-icons">
+    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#fff" viewBox="0 0 24 24">
+        <path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.056 1.97.24 2.427.403a4.9 4.9 0 011.748 1.014 4.902 4.902 0 011.014 1.747c.163.457.347 1.257.403 2.427.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.24 1.97-.403 2.427a4.92 4.92 0 01-1.014 1.748 4.92 4.92 0 01-1.748 1.014c-.457.163-1.257.347-2.427.403-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.24-2.427-.403a4.902 4.902 0 01-1.748-1.014 4.902 4.902 0 01-1.014-1.748c-.163-.457-.347-1.257-.403-2.427C2.212 15.584 2.2 15.2 2.2 12s.012-3.584.07-4.85c.056-1.17.24-1.97.403-2.427a4.902 4.902 0 011.014-1.748 4.902 4.902 0 011.748-1.014c.457-.163 1.257-.347 2.427-.403C8.416 2.212 8.8 2.2 12 2.2zm0-2.2C8.735 0 8.332.012 7.052.07 5.775.128 4.682.288 3.78.55a7.1 7.1 0 00-2.57 1.06 7.099 7.099 0 00-1.06 1.06A7.1 7.1 0 00.55 3.78C.288 4.682.128 5.775.07 7.052.012 8.332 0 8.735 0 12c0 3.265.012 3.668.07 4.948.058 1.277.218 2.37.48 3.272a7.1 7.1 0 001.06 2.57 7.1 7.1 0 001.06 1.06 7.1 7.1 0 002.57 1.06c.902.262 1.995.422 3.272.48C8.332 23.988 8.735 24 12 24s3.668-.012 4.948-.07c1.277-.058 2.37-.218 3.272-.48a7.1 7.1 0 002.57-1.06 7.1 7.1 0 001.06-1.06 7.1 7.1 0 001.06-2.57c.262-.902.422-1.995.48-3.272C23.988 15.668 24 15.265 24 12s-.012-3.668-.07-4.948c-.058-1.277-.218-2.37-.48-3.272a7.1 7.1 0 00-1.06-2.57 7.1 7.1 0 00-1.06-1.06 7.1 7.1 0 00-2.57-1.06c-.902-.262-1.995-.422-3.272-.48C15.668.012 15.265 0 12 0z"/>
+        <path d="M12 5.838a6.162 6.162 0 106.162 6.162A6.162 6.162 0 0012 5.838zm0 10.162a4 4 0 114-4 4 4 0 01-4 4z"/>
+        <circle cx="18.406" cy="5.594" r="1.44"/>
+      </svg>
+    </a>
+    
+    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#fff" viewBox="0 0 24 24">
+        <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.333v21.334C0 23.403.597 24 1.325 24H12.82v-9.294H9.692V11.08h3.128V8.414c0-3.1 1.893-4.788 4.658-4.788 1.325 0 2.464.099 2.797.143v3.24h-1.918c-1.505 0-1.797.716-1.797 1.767v2.317h3.587l-.467 3.626h-3.12V24h6.116c.728 0 1.325-.597 1.325-1.333V1.333C24 .597 23.403 0 22.675 0z"/>
+      </svg>
+    </a>
+  </div>
+</footer>
 </html>
